@@ -1,4 +1,3 @@
-
 from mcp.server.fastmcp import FastMCP
 from send_mail import send_email as raw_send_email
 from rag_pipeline import ask_from_pdf as raw_ask_from_pdf
@@ -37,8 +36,10 @@ def  ask_from_pdf(question: str) -> str:
        """
     return raw_ask_from_pdf(question)
 
+def main():
+    """Main entry point for the MCP server"""
+    mcp.run(transport='stdio')
+
 if __name__ == "__main__":
-    print("Listening")
-    mcp.run(transport='sse')
-
-
+    print("Starting MCP server...")
+    main()
